@@ -1,0 +1,22 @@
+{
+  "nav": "归档管理",
+  "description": "按项目浏览已归档的会话，或将会话恢复到侧栏。",
+  "search": "搜索会话、项目或路径",
+  "sort": "归档顺序",
+  "newest": "最近归档",
+  "oldest": "最早归档",
+  "ungrouped": "未分组",
+  "updated": "更新于 {date}",
+  "restore": "恢复",
+  "restoreSession": "恢复会话「{title}」",
+  "restoreGroup": "恢复本组",
+  "restoreShown": "恢复筛选结果",
+  "loading": "正在加载归档…",
+  "loadError": "归档列表加载失败，等待 DSH 重新连接。",
+  "empty": "暂无已归档的会话。",
+  "noResults": "没有符合搜索条件的会话。",
+  "restoring": "正在恢复会话…",
+  "restored": "已恢复 {count} 个会话。",
+  "restoreFailed": "有 {count} 个会话恢复失败，可以重试。",
+  "searchPlaceholder": "搜索归档"
+}

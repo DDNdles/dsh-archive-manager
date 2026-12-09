@@ -1,0 +1,22 @@
+{
+  "nav": "Gerenciamento de arquivos",
+  "description": "Consulte as conversas arquivadas por projeto e restaure-as na barra lateral.",
+  "search": "Buscar conversas, projetos ou caminhos",
+  "sort": "Ordem de arquivamento",
+  "newest": "Mais recentes",
+  "oldest": "Mais antigas",
+  "ungrouped": "Sem grupo",
+  "updated": "Atualizada em {date}",
+  "restore": "Restaurar",
+  "restoreSession": "Restaurar a conversa “{title}”",
+  "restoreGroup": "Restaurar grupo",
+  "restoreShown": "Restaurar resultados",
+  "loading": "Carregando conversas arquivadas…",
+  "loadError": "Não foi possível carregar o arquivo. Aguardando a reconexão com o DSH.",
+  "empty": "Ainda não há conversas arquivadas.",
+  "noResults": "Nenhuma conversa corresponde à busca.",
+  "restoring": "Restaurando conversas…",
+  "restored": "Conversas restauradas: {count}.",
+  "restoreFailed": "Falhas ao restaurar: {count}. Você pode tentar novamente.",
+  "searchPlaceholder": "Buscar no arquivo"
+}

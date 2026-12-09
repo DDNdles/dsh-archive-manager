@@ -1,0 +1,22 @@
+{
+  "nav": "Archive management",
+  "description": "Browse archived conversations by project and restore them to the sidebar.",
+  "search": "Search conversations, projects or paths",
+  "sort": "Archive order",
+  "newest": "Newest archived",
+  "oldest": "Oldest archived",
+  "ungrouped": "Ungrouped",
+  "updated": "Updated {date}",
+  "restore": "Restore",
+  "restoreSession": "Restore conversation “{title}”",
+  "restoreGroup": "Restore group",
+  "restoreShown": "Restore matches",
+  "loading": "Loading archives…",
+  "loadError": "Could not load archives. Waiting for DSH to reconnect.",
+  "empty": "No archived conversations yet.",
+  "noResults": "No conversations match your search.",
+  "restoring": "Restoring conversations…",
+  "restored": "Conversations restored: {count}.",
+  "restoreFailed": "Conversations that could not be restored: {count}. You can retry.",
+  "searchPlaceholder": "Search archives"
+}

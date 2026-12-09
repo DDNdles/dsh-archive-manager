@@ -1,0 +1,22 @@
+{
+  "nav": "アーカイブ管理",
+  "description": "アーカイブ済みの会話をプロジェクト別に表示し、サイドバーに復元できます。",
+  "search": "会話、プロジェクト、パスを検索",
+  "sort": "アーカイブ順",
+  "newest": "新しい順",
+  "oldest": "古い順",
+  "ungrouped": "グループなし",
+  "updated": "更新日時 {date}",
+  "restore": "復元",
+  "restoreSession": "会話「{title}」を復元",
+  "restoreGroup": "グループを復元",
+  "restoreShown": "検索結果を復元",
+  "loading": "アーカイブを読み込み中…",
+  "loadError": "アーカイブを読み込めませんでした。DSH の再接続を待っています。",
+  "empty": "アーカイブ済みの会話はありません。",
+  "noResults": "検索条件に一致する会話はありません。",
+  "restoring": "会話を復元中…",
+  "restored": "{count} 件の会話を復元しました。",
+  "restoreFailed": "{count} 件の会話を復元できませんでした。再試行できます。",
+  "searchPlaceholder": "アーカイブを検索"
+}

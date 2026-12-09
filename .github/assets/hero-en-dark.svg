@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img" aria-labelledby="hero-title">
+  <title id="hero-title">dsh-archive-manager · Browse, search and restore archived conversations by project</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0d1424"/><stop offset="1" stop-color="#182747"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#46618d" opacity=".35"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="1038" height="338" rx="24" fill="url(#bg)" stroke="#293b60"/>
+  <rect x="640" y="32" width="362" height="276" rx="16" fill="url(#dots)"/>
+  <g font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+    <text x="52" y="102" font-size="16" font-weight="700" letter-spacing="2" fill="#81aaff">DEEPSEEK HARNESS</text>
+    <text x="50" y="175" font-size="47" font-weight="700" letter-spacing="-1.7" fill="#edf4ff">dsh-archive-manager</text>
+    <text x="52" y="222" font-size="18" fill="#b0c2df">Browse, search and restore archived conversations by project</text>
+  </g>
+  <rect x="717" y="59" width="241" height="99" rx="14" fill="#192847" stroke="#293b60"/>
+  <rect x="675" y="186" width="241" height="99" rx="14" fill="#192847" stroke="#293b60"/>
+  <g fill="none" stroke="#81aaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M738 104v-13a4 4 0 0 1 4-4h13l5 5h18a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4h-36a4 4 0 0 1-4-4z"/>
+    <path d="M696 234v-13a4 4 0 0 1 4-4h13l5 5h18a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4h-36a4 4 0 0 1-4-4z"/>
+    <path d="M835 158v14h-42v14" stroke-dasharray="4 7"/>
+  </g>
+  <path d="M799 93h108m-108 15h80m-80 15h96M757 223h108m-108 15h97m-97 15h62" fill="none" stroke="#46618d" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(914 214)">
+    <rect width="54" height="54" rx="12" fill="#81aaff"/>
+    <path d="M14 21h26v19H14zM12 15h30v6H12zM23 27h8" fill="none" stroke="#0d1424" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

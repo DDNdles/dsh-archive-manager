@@ -1,0 +1,22 @@
+{
+  "nav": "Archivverwaltung",
+  "description": "Archivierte Unterhaltungen nach Projekt durchsuchen und in der Seitenleiste wiederherstellen.",
+  "search": "Unterhaltungen, Projekte oder Pfade suchen",
+  "sort": "Archivreihenfolge",
+  "newest": "Zuletzt archiviert",
+  "oldest": "Zuerst archiviert",
+  "ungrouped": "Ohne Gruppe",
+  "updated": "Aktualisiert am {date}",
+  "restore": "Wiederherstellen",
+  "restoreSession": "Unterhaltung „{title}“ wiederherstellen",
+  "restoreGroup": "Gruppe wiederherstellen",
+  "restoreShown": "Treffer wiederherstellen",
+  "loading": "Archiv wird geladen…",
+  "loadError": "Archiv konnte nicht geladen werden. Warte auf die Verbindung zu DSH.",
+  "empty": "Noch keine archivierten Unterhaltungen.",
+  "noResults": "Keine Unterhaltungen entsprechen deiner Suche.",
+  "restoring": "Unterhaltungen werden wiederhergestellt…",
+  "restored": "Wiederhergestellte Unterhaltungen: {count}.",
+  "restoreFailed": "Fehlgeschlagene Wiederherstellungen: {count}. Du kannst es erneut versuchen.",
+  "searchPlaceholder": "Archiv durchsuchen"
+}
