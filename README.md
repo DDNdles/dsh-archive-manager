@@ -1,20 +1,29 @@
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero.svg" />
   <img alt="dsh-archive-manager" src=".github/assets/hero.svg" width="100%" />
 </picture>
 <p>
-  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&amp;labelColor=24292F" /></a>
-  <a href="package.json"><img alt="Node 24+" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&amp;labelColor=24292F" /></a>
-  <a href="package.json"><img alt="DSH 0.2.2-rc.5+" src="https://img.shields.io/badge/dsh-0.2.2--rc.5%2B-3A7BE0?style=flat-square&amp;labelColor=24292F" /></a>
-  <a href="https://github.com/DDNdles/dsh-archive-manager/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/DDNdles/dsh-archive-manager?style=flat-square&amp;color=3A7BE0&amp;labelColor=24292F" /></a>
+  <a href="LICENSE"><img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache_2.0-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="package.json"><img alt="Node >=24" src="https://img.shields.io/badge/node-%E2%89%A524-3A7BE0?style=flat-square&labelColor=24292F&logo=node.js&logoColor=white" /></a>
+  <a href="package.json"><img alt="DSH 0.2.x" src="https://img.shields.io/badge/dsh-0.2.x-3A7BE0?style=flat-square&labelColor=24292F" /></a>
+  <a href="src/client/settings.tsx"><img alt="TypeScript 5.9" src="https://img.shields.io/badge/typescript-5.9-3A7BE0?style=flat-square&labelColor=24292F&logo=typescript&logoColor=white" /></a>
+  <a href="src/client/archives.ts"><img alt="Native Archives" src="https://img.shields.io/badge/archives-project_grouped-3A7BE0?style=flat-square&labelColor=24292F" /></a>
 </p>
 <p>
   <img alt="DeepSeek Harness" src=".github/assets/logo-dsh.png" width="22" height="22" align="absmiddle" />
   &nbsp;<strong>DeepSeek Harness</strong>
 </p>
 <p>
-  <strong>简体中文</strong> · <a href=".github/i18n/README.en.md">English</a> · <a href=".github/i18n/README.ja.md">日本語</a> · <a href=".github/i18n/README.de.md">Deutsch</a> · <a href=".github/i18n/README.es.md">Español</a> · <a href=".github/i18n/README.fr.md">Français</a> · <a href=".github/i18n/README.pt.md">Português</a> · <a href=".github/i18n/README.ru.md">Русский</a>
+  <strong>简体中文</strong> ·
+  <a href=".github/i18n/README.en.md">English</a> ·
+  <a href=".github/i18n/README.ja.md">日本語</a> ·
+  <a href=".github/i18n/README.de.md">Deutsch</a> ·
+  <a href=".github/i18n/README.es.md">Español</a> ·
+  <a href=".github/i18n/README.fr.md">Français</a> ·
+  <a href=".github/i18n/README.pt.md">Português</a> ·
+  <a href=".github/i18n/README.ru.md">Русский</a>
 </p>
 <p>
   <a href="#核心架构">01 核心架构</a> &nbsp;&nbsp;
@@ -25,63 +34,88 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的项目归档管理插件。打开 **设置 → 归档管理**，按项目分组浏览和搜索已归档会话，可单条恢复或批量恢复到原侧栏。未归属工作区的会话显示在「未分组」。
+面向 **DeepSeek Harness (DSH)** 的**按项目归档浏览、检索与恢复插件**。在原生「设置 → 归档管理」中按工作区顺序集中展示所有已归档会话，支持按标题、会话 ID、项目名与路径即时筛选、按「最近归档 / 最早归档」切换组内排序，并将单条、筛选结果或整组会话原位恢复至原项目侧栏；未归属工作区的会话统一收拢至「未分组」。
 
-<p align="center"><img alt="归档管理设置页，含项目分组、搜索和恢复操作" src="docs/preview.zh.svg" width="100%" /></p>
+<p align="center">
+  <img alt="归档管理界面预览" src="docs/preview.zh.svg" width="100%" />
+</p>
+
+> **设计边界与致谢**：插件坚持零自定义会话事件、零额外存储与最小侵入原则——所有交互融入客户端原生「设置 → 归档管理」页（不额外占用左侧边栏页面），直接订阅宿主原生的工作区与会话目录状态，恢复时严格遵守 `remoteAccess` 权限校验，停用或卸载即干净回收全部注册槽位与样式。归档交互流程参考同类社区插件并基于 DSH 0.2.2 官方客户端服务实现，完整归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE](LICENSE)。
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
 ## 核心架构
 
-| 层级 | 职责 |
-| --- | --- |
-| DSH 工作区 | 从宿主读取项目归属、项目顺序和归档顺序，复用宿主原生的取消归档与权限检查。 |
-| DSH 会话目录 | 提供会话标题、目录和更新时间。 |
-| 原生设置页 | 通过 `settings.section` 接入设置，复用 DSH 官方控件与深浅色主题。 |
+| 层级 | 核心组件 | 职责说明 |
+| --- | --- | --- |
+| **分组与检索核心** | `src/client/archives.ts` | 纯函数领域模块：依据原生 `workspaces` 与 `archivedSessionIds` 完成按项目归类（同名不同路径独立分组、无归属归入未分组）、`NFKC` 大小写无关多词筛选，以及支持去重与错误隔离的批量恢复调度 |
+| **原生设置界面** | `src/client/settings.tsx` + `styles.ts` | 复用官方 `@deepseek-ai/dsh-client-ui-primitives` 控件（`Input` / `SegmentedControl` / `Button` / `Tag` / 原生图标），通过 `useSyncExternalStore` 实时同步工作区、会话目录与逐条 `remoteAccess` 恢复权限 |
+| **客户端槽位与国际化** | `src/client/index.tsx` + `locale/*.json` | 通过 `settings.section` 与 `settings.section.icon` 挂载至原生设置导航，注册 8 种 DSH 界面语言并在卸载时通过 `ctx.effect` 自动清理样式与槽位 |
+| **宿主发现入口** | `src/host/index.ts` + `cordis.patch.yml` | 零运行时侵入的轻量宿主入口，使 DSH Bundle 加载器可自动发现并装载客户端扩展 |
 
 <img alt="02" src=".github/assets/route-02.svg" width="100%" />
 
 ## 安装与使用
 
-要求 **DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`**，支持 Desktop 与 Web。源码构建要求 Node.js 24+。
+### 运行要求
 
-1. 从 [Releases](https://github.com/DDNdles/dsh-archive-manager/releases) 下载 `dsh-archive-manager-0.1.2.tgz`。
-2. Desktop 用户可在 **设置 → 插件** 从文件安装。也可用 DSH CLI 安装到对应的 profile。
-3. 重启相应客户端或 Web Host，打开 **设置 → 归档管理**。
+| 依赖 | 要求 | 说明 |
+| --- | --- | --- |
+| <img alt="DSH" src=".github/assets/logo-dsh.png" width="16" height="16" align="absmiddle" /> DeepSeek Harness | `>= 0.2.2-rc.5 < 0.3.0` | 同时兼容 Desktop 与 Web 客户端 |
+| Node.js | `>= 24.0.0` | 原生 ESM 运行时、测试与打包构建 |
+| `@deepseek-ai/dsh-client-ui-primitives`（宿主内置） | — | 自动复用宿主深浅色主题、字体与交互控件 |
 
-```bash
-dsh plugin --profile desktop add ./dsh-archive-manager-0.1.2.tgz
-dsh plugin --profile web add ./dsh-archive-manager-0.1.2.tgz
-```
+### 安装插件
 
-从源码验证和打包：
+可从 [Releases](https://github.com/DDNdles/dsh-archive-manager/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.3`：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-archive-manager.git
 cd dsh-archive-manager
-npm ci
+npm install
 npm run verify
-npm pack
+npm pack --pack-destination ~/.dsh/plugin-cache
 ```
+
+**方式一：CLI / Web profile 安装**
+
+```bash
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.3.tgz
+```
+
+**方式二：Desktop 客户端安装**
+
+在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-archive-manager-0.1.3.tgz"
+```
+
+安装重启后即刻自动生效：
+1. 打开 **设置 → 归档管理**，即可看到按当前工作区顺序分组的全部已归档会话（含安装插件前已有的历史归档）。
+2. 在顶部搜索框输入会话标题、会话 ID、项目名或路径即可即时筛选，切换「最近归档 / 最早归档」调整组内排序，点击单条「恢复」或组标题处的「恢复本组 / 恢复筛选结果」即可原位恢复至原项目侧栏。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
 ## 能力与界面
 
-| 功能 | 操作 |
-| --- | --- |
-| 按项目浏览 | 每组显示项目名称、目录和会话数量。相同名称的项目保留各自的归档列表。 |
-| 搜索和排序 | 搜索标题、会话 ID、项目名和路径。用「最近归档」或「最早归档」调整组内顺序。 |
-| 单条和批量恢复 | 点击行尾的「恢复」，或在组标题上点击「恢复本组」。搜索时可恢复本组中符合条件的会话。 |
-| 实时同步 | 设置页跟随宿主的归档改动。恢复后，DSH 按原项目归属和侧栏排序显示会话。 |
+| 界面 / 能力 | 位置 | 特性说明 |
+| --- | --- | --- |
+| **按项目分组浏览** | 设置 → 归档管理 | 每组展示项目名称、工作区路径与归档计数；同名但路径不同的项目各自保留独立分组，未归属工作区的会话收拢至「未分组」 |
+| **多字段即时检索** | 顶部搜索框 | 支持多关键词组合匹配会话标题、会话 ID、项目名、工作区路径与工作目录，内置 `NFKC` 标准化自动兼容全角/半角与大小写 |
+| **组内归档排序** | 顶部排序分段控件 | 一键切换「最近归档」与「最早归档」，基于 DSH 原生归档顺序即时重排各分组内会话 |
+| **三粒度原位恢复** | 行尾按钮 / 组头按钮 | 支持「恢复单条」「恢复本组」与搜索态「恢复筛选结果」；恢复后自动回到原所属项目并保留原生侧栏排序 |
+| **权限感知与容错重试** | `remoteAccess` + 批量恢复器 | 逐条订阅 `workspace/unarchiveSession` 权限状态；批量恢复自动跳过已恢复项，若个别会话失败仍继续处理其余项并保留失败行可重试 |
+| **原生组件与 8 门语言** | 设置页全局 | 复用 DSH 官方 UI 原语自动适配浅色/深色主题，跟随宿主语言切换中、英、日、德、西、法、葡、俄 8 种界面语言 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
 
 ## 生态联动
 
-通过 DSH 侧栏归档的会话会自动出现在设置页，包括安装插件前已有的原生归档。恢复使用同一套工作区状态和权限判断。插件复用 DSH 的语言设置，提供中、英、日、德、西、法、葡、俄八种界面语言。
+`dsh-archive-manager` 与 DSH 原生侧栏归档及第三方插件（如 [`dsh-toolsearch`](https://github.com/DDNdles/dsh-toolsearch)、[`dsh-active-top`](https://github.com/DDNdles/dsh-active-top)）**自动无缝协同**：
 
-界面流程参考同类 DSH 插件，图标与样式沿用 DSH 原生设置。参见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+- **零迁移接管历史归档**：在 DSH 侧栏中归档的会话会实时同步到归档管理页，安装插件前已存在的原生归档无需导入即可直接浏览和恢复。
+- **多工作区与远端权限一致**：恢复操作直接调用宿主原生的 `workspaces.unarchiveSession` 与 `remoteAccess` 权限模型，多端同步、受限远端会话及同名工作区均保持一致行为。
 
 <img alt="05" src=".github/assets/route-05.svg" width="100%" />
 
@@ -89,10 +123,22 @@ npm pack
 
 ```text
 dsh-archive-manager/
-├── src/client/   # 设置页、归档分组、搜索和恢复
-├── src/host/     # DSH 插件加载入口
-├── locale/       # 八种界面语言
-├── docs/         # 插件详情和界面截图
-├── scripts/      # 构建脚本
-└── tests/        # 分组、搜索和恢复测试
+├── src/
+│   ├── client/                   # 原生设置页、按项目分组/搜索/批量恢复领域逻辑、样式与 DSH 客户端类型声明
+│   └── host/                     # 轻量 Cordis 宿主发现入口
+├── locale/                       # 8 门 DSH 界面语言包（zh / en / ja / de / es / fr / pt / ru）
+├── docs/                         # DSH 插件详情页文档与矢量预览图（DETAIL.zh.md / DETAIL.md / preview*.svg）
+├── scripts/                      # esbuild 构建脚本（host ESM + client bundle）
+└── tests/                        # 单元测试套件（分组归属、多字段搜索、去重与容错批量恢复）
 ```
+
+<details>
+<summary>展开查看 3 种恢复范围与分组规则</summary>
+
+| 操作 / 规则 | 触发条件 | 行为说明 |
+| --- | --- | --- |
+| **单条恢复** | 点击任意归档行尾的「恢复」 | 调用原生 `workspaces.unarchiveSession(id)`，将该会话原位恢复到原项目侧栏 |
+| **恢复本组** | 未搜索且组内可恢复会话数 `> 1` | 按当前组内顺序逐条恢复该项目的全部可恢复归档，自动去重并跳过已恢复项 |
+| **恢复筛选结果** | 搜索框非空且组内命中可恢复会话 `> 1` | 仅恢复当前分组中命中搜索条件的会话，不影响同组中未命中的其他归档 |
+
+</details>
