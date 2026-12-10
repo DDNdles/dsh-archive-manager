@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { filterArchives, groupArchives, restoreArchived } from '../src/client/archives.ts';
+import {
+  archiveGroupKey,
+  filterArchives,
+  groupArchives,
+  restoreArchived,
+  updateSelection,
+} from '../src/client/archives.ts';
 
 const projects = [
   { workspaceId: 'one', title: 'Atlas', path: 'D:\\Atlas', sessionIds: ['alpha', 'beta', 'active'] },
@@ -39,4 +45,15 @@ test('batch restore deduplicates and skips already restored rows, and continues 
     });
   assert.deepEqual(seen, ['fails', 'ok']);
   assert.deepEqual(result, { restored: 1, failed: 2 });
+});
+
+test('selection and group keys support collapsible groups and multi-select', () => {
+  const groups = groupArchives(projects, archived, sessions, 'newest');
+  assert.deepEqual(groups.map(archiveGroupKey), ['project:one', 'project:two', 'ungrouped']);
+
+  let selected = new Set();
+  selected = updateSelection(selected, ['alpha', 'beta'], true);
+  assert.deepEqual([...selected], ['alpha', 'beta']);
+  selected = updateSelection(selected, ['alpha'], false);
+  assert.deepEqual([...selected], ['beta']);
 });

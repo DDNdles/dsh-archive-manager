@@ -34,7 +34,7 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的**按项目归档浏览、检索与恢复插件**。在原生「设置 → 归档管理」中按工作区顺序集中展示所有已归档会话，支持按标题、会话 ID、项目名与路径即时筛选、按「最近归档 / 最早归档」切换组内排序，并将单条、筛选结果或整组会话原位恢复至原项目侧栏；未归属工作区的会话统一收拢至「未分组」。
+面向 **DeepSeek Harness (DSH)** 的**按项目归档浏览、检索、恢复与永久删除插件**。在原生「设置 → 归档管理」中按可折叠工作区顺序集中展示所有已归档会话，支持多选、按标题/会话 ID/项目名/路径即时筛选、按「最近归档 / 最早归档」切换组内排序，将单条、多选、筛选结果或整组会话原位恢复至原项目侧栏，并支持在二次确认后永久删除已归档会话；未归属工作区的会话统一收拢至「未分组」。
 
 <p align="center">
   <img alt="归档管理界面预览" src="docs/preview.zh.svg" width="100%" />
@@ -48,10 +48,10 @@
 
 | 层级 | 核心组件 | 职责说明 |
 | --- | --- | --- |
-| **分组与检索核心** | `src/client/archives.ts` | 纯函数领域模块：依据原生 `workspaces` 与 `archivedSessionIds` 完成按项目归类（同名不同路径独立分组、无归属归入未分组）、`NFKC` 大小写无关多词筛选，以及支持去重与错误隔离的批量恢复调度 |
-| **原生设置界面** | `src/client/settings.tsx` + `styles.ts` | 复用官方 `@deepseek-ai/dsh-client-ui-primitives` 控件（`Input` / `SegmentedControl` / `Button` / `Tag` / 原生图标），通过 `useSyncExternalStore` 实时同步工作区、会话目录与逐条 `remoteAccess` 恢复权限 |
+| **分组与检索核心** | `src/client/archives.ts` | 纯函数领域模块：依据原生 `workspaces` 与 `archivedSessionIds` 完成按项目归类（同名不同路径独立分组、无归属归入未分组）、`NFKC` 大小写无关多词筛选、多选集合管理，以及支持去重与错误隔离的批量恢复调度 |
+| **原生设置界面** | `src/client/settings.tsx` + `styles.ts` + `rpc.ts` | 复用官方 `@deepseek-ai/dsh-client-ui-primitives` 控件（`Input` / `SegmentedControl` / `Checkbox` / `Button` / `Modal` / `Tag` / 原生图标），提供可折叠项目卡片、多选批量栏、危险删除二次确认弹窗，并通过 `useSyncExternalStore` 实时同步工作区与 `remoteAccess` 权限 |
 | **客户端槽位与国际化** | `src/client/index.tsx` + `locale/*.json` | 通过 `settings.section` 与 `settings.section.icon` 挂载至原生设置导航，注册 8 种 DSH 界面语言并在卸载时通过 `ctx.effect` 自动清理样式与槽位 |
-| **宿主发现入口** | `src/host/index.ts` + `cordis.patch.yml` | 零运行时侵入的轻量宿主入口，使 DSH Bundle 加载器可自动发现并装载客户端扩展 |
+| **宿主永久删除服务** | `src/host/delete.ts` + `rpc.ts` + `index.ts` | 通过 `TypertRemoteService` (`dshArchiveManager`) 暴露 owner 鉴权的永久删除 RPC：校验目标已归档且无活跃任务后，按安全路径边界删除本地 JSONL 会话目录与投影缓存，并原子解绑工作区与归档集合 |
 
 <img alt="02" src=".github/assets/route-02.svg" width="100%" />
 
@@ -67,7 +67,7 @@
 
 ### 安装插件
 
-可从 [Releases](https://github.com/DDNdles/dsh-archive-manager/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.4`：
+可从 [Releases](https://github.com/DDNdles/dsh-archive-manager/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.5`：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-archive-manager.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.5.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -88,12 +88,12 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.4.tgz
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-archive-manager-0.1.4.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-archive-manager-0.1.5.tgz"
 ```
 
 安装重启后即刻自动生效：
-1. 打开 **设置 → 归档管理**，即可看到按当前工作区顺序分组的全部已归档会话（含安装插件前已有的历史归档）。
-2. 在顶部搜索框输入会话标题、会话 ID、项目名或路径即可即时筛选，切换「最近归档 / 最早归档」调整组内排序，点击单条「恢复」或组标题处的「恢复本组 / 恢复筛选结果」即可原位恢复至原项目侧栏。
+1. 打开 **设置 → 归档管理**，即可看到按当前工作区顺序分组的全部已归档会话（含安装插件前已有的历史归档），点击任意项目标题栏可折叠或展开该分组。
+2. 在顶部搜索框输入会话标题、会话 ID、项目名或路径即可即时筛选，切换「最近归档 / 最早归档」或一键全部展开/折叠；勾选单条、按组全选或全选当前列表后，可批量「恢复所选」或经二次确认后「永久删除」。
 
 <img alt="03" src=".github/assets/route-03.svg" width="100%" />
 
@@ -101,11 +101,11 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.4.tgz
 
 | 界面 / 能力 | 位置 | 特性说明 |
 | --- | --- | --- |
-| **按项目分组浏览** | 设置 → 归档管理 | 每组展示项目名称、工作区路径与归档计数；同名但路径不同的项目各自保留独立分组，未归属工作区的会话收拢至「未分组」 |
-| **多字段即时检索** | 顶部搜索框 | 支持多关键词组合匹配会话标题、会话 ID、项目名、工作区路径与工作目录，内置 `NFKC` 标准化自动兼容全角/半角与大小写 |
-| **组内归档排序** | 顶部排序分段控件 | 一键切换「最近归档」与「最早归档」，基于 DSH 原生归档顺序即时重排各分组内会话 |
-| **三粒度原位恢复** | 行尾按钮 / 组头按钮 | 支持「恢复单条」「恢复本组」与搜索态「恢复筛选结果」；恢复后自动回到原所属项目并保留原生侧栏排序 |
-| **权限感知与容错重试** | `remoteAccess` + 批量恢复器 | 逐条订阅 `workspace/unarchiveSession` 权限状态；批量恢复自动跳过已恢复项，若个别会话失败仍继续处理其余项并保留失败行可重试 |
+| **可折叠按项目分组** | 设置 → 归档管理 | 每组展示项目名称、工作区路径与归档计数，支持单组点击折叠/展开与一键全部折叠/展开；同名但路径不同的项目各自独立分组，未归属工作区的会话收拢至「未分组」 |
+| **多选与批量操作栏** | 行首/组头复选框 + 批量栏 | 支持单条勾选、按组全选与全选当前列表，实时显示各组与全局已选计数，可一键「恢复所选」或「永久删除」选中的归档会话 |
+| **多字段即时检索与排序** | 顶部工具栏 | 支持多关键词组合匹配会话标题、会话 ID、项目名、工作区路径与工作目录（`NFKC` 大小写无关），并可一键切换「最近归档 / 最早归档」 |
+| **单条与批量原位恢复** | 行尾按钮 / 组头按钮 / 批量栏 | 支持单条恢复、多选恢复、恢复本组与搜索态恢复筛选结果；逐条订阅 `remoteAccess` 权限校验，恢复后保留原所属项目与侧栏排序 |
+| **安全永久删除** | 行尾删除按钮 / 批量栏 + 确认弹窗 | 弹出官方危险确认 `Modal` 列出待删会话，仅允许宿主 owner 对已归档且非活跃会话执行彻底删除，同步清理磁盘 JSONL 目录、投影缓存与工作区记录 |
 | **原生组件与 8 门语言** | 设置页全局 | 复用 DSH 官方 UI 原语自动适配浅色/深色主题，跟随宿主语言切换中、英、日、德、西、法、葡、俄 8 种界面语言 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />
@@ -124,12 +124,12 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.4.tgz
 ```text
 dsh-archive-manager/
 ├── src/
-│   ├── client/                   # 原生设置页、按项目分组/搜索/批量恢复领域逻辑、样式与 DSH 客户端类型声明
-│   └── host/                     # 轻量 Cordis 宿主发现入口
+│   ├── client/                   # 原生设置页、可折叠分组/多选/搜索/恢复领域逻辑、RPC 桥接与样式
+│   └── host/                     # 宿主永久删除服务与 Typert RPC（dshArchiveManager）
 ├── locale/                       # 8 门 DSH 界面语言包（zh / en / ja / de / es / fr / pt / ru）
 ├── docs/                         # DSH 插件详情页文档与矢量预览图（DETAIL.zh.md / DETAIL.md / preview*.svg）
 ├── scripts/                      # esbuild 构建脚本（host ESM + client bundle）
-└── tests/                        # 单元测试套件（分组归属、多字段搜索、去重与容错批量恢复）
+└── tests/                        # 单元测试套件（分组/搜索/多选/恢复与宿主永久删除安全边界）
 ```
 
 <details>

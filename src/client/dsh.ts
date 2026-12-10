@@ -12,10 +12,17 @@ interface CatalogState {
   readonly phase: 'pending' | 'ready';
 }
 
+export interface RpcConnectionLike {
+  readonly rpc?: {
+    call(path: string, method: string, payload: Record<string, unknown>, signal?: AbortSignal): Promise<unknown>;
+  };
+}
+
 export interface ArchiveServices {
   readonly locale: Source<{ active: string }>;
   readonly sessions: {
     readonly list: Source<CatalogState & { byId: Readonly<Partial<Record<string, SessionSummary>>> }>;
+    refresh?(): void | Promise<void>;
   };
   readonly workspaces: {
     readonly list: Source<CatalogState & {
@@ -28,6 +35,13 @@ export interface ArchiveServices {
   readonly remoteAccess: {
     source(kind: 'session', id: string, endpoint: 'workspace/unarchiveSession'): Source<boolean>;
   };
+  readonly connection?: RpcConnectionLike;
+  readonly remote?: {
+    readonly dshArchiveManager?: {
+      deleteSessions?(payload: Record<string, unknown>, signal?: AbortSignal): Promise<unknown>;
+    };
+  };
+  get?(name: string): unknown;
 }
 
 interface SettingsSlot<P> {

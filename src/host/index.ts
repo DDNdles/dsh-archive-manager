@@ -1,3 +1,8 @@
-// The host entry makes this client extension discoverable by the DSH bundle loader.
+import { ArchiveManagerRpcService } from './rpc.js';
+
 export const name = 'dsh-archive-manager';
-export function apply() {}
+export const inject = ['typertGateway'];
+
+export function apply(ctx: unknown) {
+  new ArchiveManagerRpcService(ctx as never);
+}

@@ -12,7 +12,7 @@ import { ArchiveSettings } from './settings.js';
 import { settingsCss } from './styles.js';
 
 const id = 'dsh-archive-manager';
-export const inject = ['locale', 'slots', 'sessions', 'workspaces', 'remoteAccess'];
+export const inject = ['connection', 'locale', 'slots', 'sessions', 'workspaces', 'remoteAccess'];
 
 function flattenDictionary(value: Record<string, unknown>, prefix = ''): Record<string, string> {
   return Object.fromEntries(

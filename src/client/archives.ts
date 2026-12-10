@@ -80,6 +80,23 @@ export function filterArchives(groups: readonly ArchiveGroup[], query: string, u
   });
 }
 
+export function archiveGroupKey(group: Pick<ArchiveGroup, 'project'>): string {
+  return group.project ? `project:${group.project.workspaceId}` : 'ungrouped';
+}
+
+export function updateSelection(
+  current: ReadonlySet<string>,
+  ids: readonly string[],
+  selected: boolean,
+): Set<string> {
+  const next = new Set(current);
+  for (const id of ids) {
+    if (selected) next.add(id);
+    else next.delete(id);
+  }
+  return next;
+}
+
 export async function restoreArchived(
   ids: readonly string[],
   isArchived: (id: string) => boolean,
