@@ -14,8 +14,28 @@ import { settingsCss } from './styles.js';
 const id = 'dsh-archive-manager';
 export const inject = ['locale', 'slots', 'sessions', 'workspaces', 'remoteAccess'];
 
+function flattenDictionary(value: Record<string, unknown>, prefix = ''): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, entry]) => {
+      const name = prefix ? `${prefix}.${key}` : key;
+      return typeof entry === 'string'
+        ? [[name, entry]]
+        : Object.entries(flattenDictionary(entry as Record<string, unknown>, name));
+    }),
+  );
+}
+
 export function apply(ctx: ClientContext) {
-  ctx.effect(() => ctx.locale.register(id, { de, en, es, fr, ja, pt, ru, zh }));
+  ctx.effect(() => ctx.locale.register(id, {
+    de: flattenDictionary(de),
+    en: flattenDictionary(en),
+    es: flattenDictionary(es),
+    fr: flattenDictionary(fr),
+    ja: flattenDictionary(ja),
+    pt: flattenDictionary(pt),
+    ru: flattenDictionary(ru),
+    zh: flattenDictionary(zh),
+  }));
   const t = ctx.locale.bind(id);
 
   ctx.effect(() => {

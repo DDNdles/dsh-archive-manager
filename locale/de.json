@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Archivverwaltung",
+    "description": "Durchsuche und sortiere archivierte Unterhaltungen projektweise in den nativen Einstellungen → Archivverwaltung und stelle einzelne Einträge, Suchtreffer oder ganze Gruppen wieder her",
+    "detail": "docs/DETAIL.md"
+  },
   "nav": "Archivverwaltung",
   "description": "Durchsuchen Sie archivierte Unterhaltungen nach Projekt und stellen Sie sie in der Seitenleiste wieder her.",
   "search": "Unterhaltungen, Projekte oder Pfade suchen",

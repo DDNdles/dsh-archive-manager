@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Gestion des archives",
+    "description": "Parcourez, recherchez et triez les conversations archivées par projet dans Paramètres → Gestion des archives, et restaurez une conversation, les résultats filtrés ou un groupe entier",
+    "detail": "docs/DETAIL.md"
+  },
   "nav": "Gestion des archives",
   "description": "Parcourez et recherchez les conversations archivées par projet, puis restaurez-les dans la barre latérale.",
   "search": "Rechercher des conversations, projets ou chemins",

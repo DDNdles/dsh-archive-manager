@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Gestión de archivos",
+    "description": "Explora, busca y ordena conversaciones archivadas por proyecto en Ajustes → Gestión de archivos y restaura una conversación, los resultados filtrados o un grupo completo a su posición original",
+    "detail": "docs/DETAIL.md"
+  },
   "nav": "Gestión de archivos",
   "description": "Busca conversaciones archivadas por proyecto y restáuralas en la barra lateral.",
   "search": "Buscar conversaciones, proyectos o rutas",

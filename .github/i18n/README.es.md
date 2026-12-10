@@ -63,7 +63,7 @@ cd dsh-archive-manager
 npm install
 npm run verify
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.3.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.4.tgz
 ```
 
 En el cliente Desktop, instala el `.tgz` desde **Configuración → Plugins → Instalar desde archivo** y reinicia para abrir **Configuración → Gestión de archivos**.

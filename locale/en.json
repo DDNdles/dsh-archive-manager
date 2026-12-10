@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Archive Manager",
+    "description": "Browse, search, and sort archived conversations by project inside native Settings → Archive management, and restore a single conversation, filtered matches, or an entire group back to its original sidebar position",
+    "detail": "docs/DETAIL.md"
+  },
   "nav": "Archive management",
   "description": "Browse, search, and restore archived conversations by project.",
   "search": "Search conversations, projects or paths",
