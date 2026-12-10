@@ -1,26 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img" aria-labelledby="hero-title">
-  <title id="hero-title">dsh-archive-manager · Browse, search and restore archived conversations by project</title>
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0d1424"/><stop offset="1" stop-color="#182747"/></linearGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#46618d" opacity=".35"/></pattern>
-  </defs>
-  <rect x="1" y="1" width="1038" height="338" rx="24" fill="url(#bg)" stroke="#293b60"/>
-  <rect x="640" y="32" width="362" height="276" rx="16" fill="url(#dots)"/>
-  <g font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
-    <text x="52" y="102" font-size="16" font-weight="700" letter-spacing="2" fill="#81aaff">DEEPSEEK HARNESS</text>
-    <text x="50" y="175" font-size="47" font-weight="700" letter-spacing="-1.7" fill="#edf4ff">dsh-archive-manager</text>
-    <text x="52" y="222" font-size="18" fill="#b0c2df">Browse, search and restore archived conversations by project</text>
+  <title id="hero-title">dsh-archive-manager · Project-based archive management</title>
+  <rect x="1" y="1" width="1038" height="338" rx="22" fill="#181a1e" stroke="#303238" />
+  <path d="M912 340a127 127 0 0 1 127-127M949 340a90 90 0 0 1 90-90" fill="none" stroke="#292c32" stroke-width="1" />
+  <rect x="56" y="49" width="7" height="7" rx="1" fill="#72a6ff" />
+  <text x="76" y="56" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.45" fill="#a5a8b0">DEEPSEEK HARNESS · PLUGIN · v0.1.2</text>
+  <rect x="56" y="81" width="54" height="54" rx="12" fill="#202329" stroke="#303238" />
+  <g transform="translate(65 90) scale(.65)">
+    <g stroke="#72a6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 18h40v11H12z" fill="#202329" />
+      <path d="M16 29h32v23H16z" fill="#202329" />
+      <path d="M25 36h14v8H25zM29 36v4h6v-4" />
+    </g>
+    <circle cx="49" cy="14" r="5" fill="#72a6ff" />
   </g>
-  <rect x="717" y="59" width="241" height="99" rx="14" fill="#192847" stroke="#293b60"/>
-  <rect x="675" y="186" width="241" height="99" rx="14" fill="#192847" stroke="#293b60"/>
-  <g fill="none" stroke="#81aaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M738 104v-13a4 4 0 0 1 4-4h13l5 5h18a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4h-36a4 4 0 0 1-4-4z"/>
-    <path d="M696 234v-13a4 4 0 0 1 4-4h13l5 5h18a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4h-36a4 4 0 0 1-4-4z"/>
-    <path d="M835 158v14h-42v14" stroke-dasharray="4 7"/>
-  </g>
-  <path d="M799 93h108m-108 15h80m-80 15h96M757 223h108m-108 15h97m-97 15h62" fill="none" stroke="#46618d" stroke-width="5" stroke-linecap="round"/>
-  <g transform="translate(914 214)">
-    <rect width="54" height="54" rx="12" fill="#81aaff"/>
-    <path d="M14 21h26v19H14zM12 15h30v6H12zM23 27h8" fill="none" stroke="#0d1424" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <text x="128" y="117" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="740" letter-spacing="-1.1" fill="#f5f6f8">dsh-archive-manager</text>
+  <text x="56" y="173" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="21" font-weight="700" letter-spacing="-.45" fill="#f5f6f8">Browse by project · Restore in context</text>
+  <text x="56" y="200" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13" font-weight="450" fill="#a5a8b0">Project groups · Fast search · Native restore</text>
+  <text x="56" y="258" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="27" font-weight="720" fill="#f5f6f8">3</text>
+  <text x="56" y="278" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="8.2" font-weight="600" letter-spacing=".9" fill="#a5a8b0">RESTORE SCOPES</text>
+  <path d="M198 236v48" stroke="#34373e" />
+  <text x="224" y="258" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="27" font-weight="720" fill="#f5f6f8">2</text>
+  <text x="224" y="278" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="8.2" font-weight="600" letter-spacing=".9" fill="#a5a8b0">SORT ORDERS</text>
+  <path d="M365 236v48" stroke="#34373e" />
+  <text x="388" y="258" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="27" font-weight="720" fill="#f5f6f8">8</text>
+  <text x="388" y="278" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="8.2" font-weight="600" letter-spacing=".9" fill="#a5a8b0">UI LANGUAGES</text>
+  <text x="640" y="56" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.35" fill="#a5a8b0">ARCHIVE WORKFLOW</text>
+  <path d="M640 76v156" stroke="#34373e" stroke-width="1.5" stroke-dasharray="2 5" />
+  <circle cx="640" cy="101" r="6" fill="#181a1e" stroke="#72a6ff" stroke-width="2" />
+  <text x="662" y="105" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.3" fill="#72a6ff">GROUP</text>
+  <text x="728" y="105" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13" font-weight="650" fill="#f5f6f8">Browse by project</text>
+  <path d="M858 101H930" stroke="#34373e" stroke-width="1.4" stroke-dasharray="2 4" />
+  <text x="944" y="105" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="8" font-weight="600" letter-spacing=".8" fill="#a5a8b0">PROJECTS</text>
+  <circle cx="640" cy="153" r="6" fill="#181a1e" stroke="#72a6ff" stroke-width="2" />
+  <text x="662" y="157" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.3" fill="#72a6ff">FIND</text>
+  <text x="728" y="157" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13" font-weight="650" fill="#f5f6f8">Search title and path</text>
+  <path d="M858 153H930" stroke="#34373e" stroke-width="1.4" stroke-dasharray="2 4" />
+  <text x="944" y="157" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="8" font-weight="600" letter-spacing=".8" fill="#a5a8b0">SEARCH</text>
+  <circle cx="640" cy="205" r="6" fill="#181a1e" stroke="#72a6ff" stroke-width="2" />
+  <text x="662" y="209" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.3" fill="#72a6ff">RESTORE</text>
+  <text x="728" y="209" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13" font-weight="650" fill="#f5f6f8">Return to the sidebar</text>
+  <path d="M858 205H930" stroke="#34373e" stroke-width="1.4" stroke-dasharray="2 4" />
+  <text x="944" y="209" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="8" font-weight="600" letter-spacing=".8" fill="#a5a8b0">SIDEBAR</text>
+  <circle cx="640" cy="260" r="5" fill="#181a1e" stroke="#81858f" stroke-width="1.5" stroke-dasharray="2 2" />
+  <text x="662" y="264" font-family="Inter, 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="11" font-weight="450" fill="#a5a8b0">Uses native DSH archive state · Existing archives appear automatically</text>
 </svg>

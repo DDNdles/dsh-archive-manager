@@ -1,3 +1,3 @@
-![Archive management in DSH Settings](preview.png)
+![Archive management in DSH Settings](preview.svg)
 
-Open **Settings → Archive management** to browse archived conversations by project. Search by title, project or path, switch the archive order within each group, and restore individual conversations or matching rows in a group. The page follows the native DSH workspace state.
+The project-based archive browser for DeepSeek Harness. Open **Settings → Archive management** to search archived conversations by title, project or path, sort each group, and restore one conversation or a matching group back to its original sidebar.

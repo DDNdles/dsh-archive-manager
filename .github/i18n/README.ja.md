@@ -10,9 +10,9 @@
 
 # アーカイブ管理
 
-DeepSeek Harness (DSH) のアーカイブ済み会話をプロジェクト別に表示し、サイドバーへ復元するプラグインです。**設定 → アーカイブ管理**を開きます。ワークスペースに属さない会話は**グループなし**に表示されます。
+DeepSeek Harness (DSH) でアーカイブ済みの会話をプロジェクト別に表示・検索し、サイドバーに復元するプラグインです。**設定 → アーカイブ管理**を開きます。ワークスペースに属さない会話は**グループなし**に表示されます。
 
-<p align="center"><img src="../../docs/preview.png" alt="アーカイブ管理" width="620" /></p>
+<p align="center"><img src="../../docs/preview.svg" alt="アーカイブ管理" width="100%" /></p>
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -23,8 +23,8 @@ Desktop または Web 版の **DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`** が必�
 Releases から `.tgz` をダウンロードし、Desktop のプラグイン設定または該当するコマンドでインストールします。クライアントまたは Web ホストを再起動し、**設定 → アーカイブ管理**を開きます。
 
 ```bash
-dsh plugin --profile desktop add ./dsh-archive-manager-0.1.1.tgz
-dsh plugin --profile web add ./dsh-archive-manager-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-archive-manager-0.1.2.tgz
+dsh plugin --profile web add ./dsh-archive-manager-0.1.2.tgz
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

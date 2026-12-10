@@ -12,7 +12,7 @@
 
 Ein Plugin für DeepSeek Harness (DSH), um archivierte Unterhaltungen nach Projekt zu durchsuchen und in der Seitenleiste wiederherzustellen. Öffne **Einstellungen → Archivverwaltung**. Unterhaltungen ohne Arbeitsbereich stehen unter **Ohne Gruppe**.
 
-<p align="center"><img src="../../docs/preview.png" alt="Archivverwaltung" width="620" /></p>
+<p align="center"><img src="../../docs/preview.svg" alt="Archivverwaltung" width="100%" /></p>
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -23,8 +23,8 @@ Erfordert **DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`** für Desktop oder Web. Für
 Lade die `.tgz` unter Releases herunter. Installiere sie über die Desktop-Plugin-Einstellungen oder den passenden Befehl. Starte den Client oder Web-Host neu und öffne **Einstellungen → Archivverwaltung**.
 
 ```bash
-dsh plugin --profile desktop add ./dsh-archive-manager-0.1.1.tgz
-dsh plugin --profile web add ./dsh-archive-manager-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-archive-manager-0.1.2.tgz
+dsh plugin --profile web add ./dsh-archive-manager-0.1.2.tgz
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

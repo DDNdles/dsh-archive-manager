@@ -1,6 +1,6 @@
 {
   "nav": "Archive management",
-  "description": "Browse archived conversations by project and restore them to the sidebar.",
+  "description": "Browse, search, and restore archived conversations by project.",
   "search": "Search conversations, projects or paths",
   "sort": "Archive order",
   "newest": "Newest archived",

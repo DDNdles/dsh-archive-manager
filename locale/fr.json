@@ -1,6 +1,6 @@
 {
   "nav": "Gestion des archives",
-  "description": "Parcourez les conversations archivées par projet et restaurez-les dans la barre latérale.",
+  "description": "Parcourez et recherchez les conversations archivées par projet, puis restaurez-les dans la barre latérale.",
   "search": "Rechercher des conversations, projets ou chemins",
   "sort": "Ordre d’archivage",
   "newest": "Plus récentes",

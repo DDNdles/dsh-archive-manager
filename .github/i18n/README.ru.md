@@ -10,9 +10,9 @@
 
 # Управление архивом
 
-Плагин для DeepSeek Harness (DSH) позволяет просматривать архивные беседы по проектам и возвращать их в боковую панель. Откройте **Настройки → Управление архивом**. Беседы без рабочей области находятся в разделе **Без группы**.
+Плагин DeepSeek Harness (DSH) для просмотра и поиска архивных бесед по проектам с восстановлением в боковую панель. Откройте **Настройки → Управление архивом**. Беседы без рабочего пространства находятся в разделе **Без группы**.
 
-<p align="center"><img src="../../docs/preview.png" alt="Управление архивом" width="620" /></p>
+<p align="center"><img src="../../docs/preview.svg" alt="Управление архивом" width="100%" /></p>
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -23,8 +23,8 @@
 Скачайте `.tgz` в Releases. Установите его через настройки плагинов Desktop или подходящей командой. Перезапустите клиент или веб-сервер и откройте **Настройки → Управление архивом**.
 
 ```bash
-dsh plugin --profile desktop add ./dsh-archive-manager-0.1.1.tgz
-dsh plugin --profile web add ./dsh-archive-manager-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-archive-manager-0.1.2.tgz
+dsh plugin --profile web add ./dsh-archive-manager-0.1.2.tgz
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

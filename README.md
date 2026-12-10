@@ -25,9 +25,9 @@
 </p>
 </div>
 
-面向 **DeepSeek Harness (DSH)** 的归档会话管理插件。打开 **设置 → 归档管理**，即可按项目查找已归档的会话，并将单条会话或整组会话恢复到侧栏。未归属工作区的会话显示在「未分组」。
+面向 **DeepSeek Harness (DSH)** 的项目归档管理插件。打开 **设置 → 归档管理**，按项目分组浏览和搜索已归档会话，可单条恢复或批量恢复到原侧栏。未归属工作区的会话显示在「未分组」。
 
-<p align="center"><img alt="归档管理设置页，含项目分组、搜索和恢复操作" src="docs/preview.zh.png" width="620" /></p>
+<p align="center"><img alt="归档管理设置页，含项目分组、搜索和恢复操作" src="docs/preview.zh.svg" width="100%" /></p>
 
 <img alt="01" src=".github/assets/route-01.svg" width="100%" />
 
@@ -45,13 +45,13 @@
 
 要求 **DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`**，支持 Desktop 与 Web。源码构建要求 Node.js 24+。
 
-1. 从 [Releases](https://github.com/DDNdles/dsh-archive-manager/releases) 下载 `dsh-archive-manager-0.1.1.tgz`。
+1. 从 [Releases](https://github.com/DDNdles/dsh-archive-manager/releases) 下载 `dsh-archive-manager-0.1.2.tgz`。
 2. Desktop 用户可在 **设置 → 插件** 从文件安装。也可用 DSH CLI 安装到对应的 profile。
 3. 重启相应客户端或 Web Host，打开 **设置 → 归档管理**。
 
 ```bash
-dsh plugin --profile desktop add ./dsh-archive-manager-0.1.1.tgz
-dsh plugin --profile web add ./dsh-archive-manager-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-archive-manager-0.1.2.tgz
+dsh plugin --profile web add ./dsh-archive-manager-0.1.2.tgz
 ```
 
 从源码验证和打包：

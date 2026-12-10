@@ -10,9 +10,9 @@
 
 # Archive management
 
-A DeepSeek Harness (DSH) plugin for browsing archived conversations by project and restoring them to the sidebar. Open **Settings → Archive management**. Conversations without a workspace appear under **Ungrouped**.
+A DeepSeek Harness (DSH) plugin to browse, search and restore archived conversations by project. Open **Settings → Archive management**. Conversations without a workspace appear under **Ungrouped**.
 
-<p align="center"><img src="../../docs/preview.png" alt="Archive management" width="620" /></p>
+<p align="center"><img src="../../docs/preview.svg" alt="Archive management" width="100%" /></p>
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -23,8 +23,8 @@ Requires **DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`** for Desktop or Web. Building
 Download the `.tgz` from Releases. Install it from the Desktop Plugins settings or run the matching command. Restart the client or Web host, then open **Settings → Archive management**.
 
 ```bash
-dsh plugin --profile desktop add ./dsh-archive-manager-0.1.1.tgz
-dsh plugin --profile web add ./dsh-archive-manager-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-archive-manager-0.1.2.tgz
+dsh plugin --profile web add ./dsh-archive-manager-0.1.2.tgz
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

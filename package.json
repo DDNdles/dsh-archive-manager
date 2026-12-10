@@ -1,8 +1,8 @@
 {
   "name": "dsh-archive-manager",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
-  "description": "Project-grouped archived conversation management and restoration for DeepSeek Harness",
+  "description": "Project-based archive browsing, search, and restoration for DeepSeek Harness",
   "icon": "./icon.svg",
   "type": "module",
   "main": "./dist/host/index.js",

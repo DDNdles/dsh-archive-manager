@@ -10,9 +10,9 @@
 
 # Gestión de archivos
 
-Un complemento de DeepSeek Harness (DSH) para consultar conversaciones archivadas por proyecto y restaurarlas en la barra lateral. Abre **Ajustes → Gestión de archivos**. Las conversaciones sin espacio de trabajo aparecen en **Sin grupo**.
+Un complemento de DeepSeek Harness (DSH) para consultar y buscar conversaciones archivadas por proyecto y restaurarlas en la barra lateral. Abre **Ajustes → Gestión de archivos**. Las conversaciones sin espacio de trabajo aparecen en **Sin grupo**.
 
-<p align="center"><img src="../../docs/preview.png" alt="Gestión de archivos" width="620" /></p>
+<p align="center"><img src="../../docs/preview.svg" alt="Gestión de archivos" width="100%" /></p>
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -23,8 +23,8 @@ Requiere **DeepSeek Harness `>=0.2.2-rc.5 <0.3.0`** en Desktop o Web. La compila
 Descarga el `.tgz` desde Releases. Instálalo desde la configuración de complementos en Desktop o con el comando correspondiente. Reinicia el cliente o el servidor Web y abre **Ajustes → Gestión de archivos**.
 
 ```bash
-dsh plugin --profile desktop add ./dsh-archive-manager-0.1.1.tgz
-dsh plugin --profile web add ./dsh-archive-manager-0.1.1.tgz
+dsh plugin --profile desktop add ./dsh-archive-manager-0.1.2.tgz
+dsh plugin --profile web add ./dsh-archive-manager-0.1.2.tgz
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

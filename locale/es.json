@@ -1,6 +1,6 @@
 {
   "nav": "Gestión de archivos",
-  "description": "Consulta las conversaciones archivadas por proyecto y restáuralas en la barra lateral.",
+  "description": "Busca conversaciones archivadas por proyecto y restáuralas en la barra lateral.",
   "search": "Buscar conversaciones, proyectos o rutas",
   "sort": "Orden de archivo",
   "newest": "Más recientes",
