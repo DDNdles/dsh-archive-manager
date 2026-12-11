@@ -67,7 +67,7 @@
 
 ### Installation
 
-Published versions are available on [Releases](https://github.com/DDNdles/dsh-archive-manager/releases). The commands below build and install `0.1.5` from source:
+Published versions are available on [Releases](https://github.com/DDNdles/dsh-archive-manager/releases). The commands below build and install `0.1.6` from source:
 
 ```bash
 git clone https://github.com/DDNdles/dsh-archive-manager.git
@@ -80,7 +80,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **Option 1: CLI / Web profile**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.5.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.6.tgz
 ```
 
 **Option 2: Desktop client**
@@ -88,7 +88,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-archive-manager-0.1.5.tgz
 Choose the `.tgz` in **Settings → Plugins → Install from file**, or install via the bundled CLI after closing Desktop:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-archive-manager-0.1.5.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-archive-manager-0.1.6.tgz"
 ```
 
 <img alt="03" src="../assets/route-03.svg" width="100%" />

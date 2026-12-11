@@ -1,6 +1,6 @@
 {
   "name": "dsh-archive-manager",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "description": "Project-based archive browsing, search, and restoration for DeepSeek Harness",
   "icon": "./icon.svg",

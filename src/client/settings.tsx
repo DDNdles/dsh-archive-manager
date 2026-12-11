@@ -183,7 +183,7 @@ export function ArchiveSettings({ ctx, t }: { ctx: ArchiveServices; t: Translato
   const [order, setOrder] = useState<ArchiveOrder>('newest');
   const [busyMode, setBusyMode] = useState<'restore' | 'delete' | null>(null);
   const [feedback, setFeedback] = useState<ActionFeedback>();
-  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => new Set());
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string> | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [pendingDelete, setPendingDelete] = useState<readonly ArchiveRow[]>([]);
   const mutating = useRef(false);
@@ -212,21 +212,22 @@ export function ArchiveSettings({ ctx, t }: { ctx: ArchiveServices; t: Translato
   const allVisibleSelected = visibleRows.length > 0 && selectedVisibleRows.length === visibleRows.length;
 
   const visibleGroupKeys = useMemo(() => visible.map(archiveGroupKey), [visible]);
+  const effectiveCollapsedGroups = collapsedGroups ?? new Set(visibleGroupKeys);
   const allVisibleCollapsed = visibleGroupKeys.length > 0
-    && visibleGroupKeys.every(key => collapsedGroups.has(key));
+    && visibleGroupKeys.every(key => effectiveCollapsedGroups.has(key));
 
   const toggleGroupCollapse = useCallback((key: string) => {
     setCollapsedGroups(prev => {
-      const next = new Set(prev);
+      const next = new Set(prev ?? visibleGroupKeys);
       if (next.has(key)) next.delete(key);
       else next.add(key);
       return next;
     });
-  }, []);
+  }, [visibleGroupKeys]);
 
   const toggleAllGroupsCollapse = useCallback(() => {
     setCollapsedGroups(prev => {
-      const next = new Set(prev);
+      const next = new Set(prev ?? visibleGroupKeys);
       if (allVisibleCollapsed) {
         for (const key of visibleGroupKeys) next.delete(key);
       } else {
@@ -387,7 +388,7 @@ export function ArchiveSettings({ ctx, t }: { ctx: ArchiveServices; t: Translato
                 dateFormat={dateFormat}
                 busy={busy}
                 filtered={filtered}
-                collapsed={collapsedGroups.has(key)}
+                collapsed={effectiveCollapsedGroups.has(key)}
                 deleteEnabled={deleteEnabled}
                 selectedIds={selectedIds}
                 onToggleCollapse={() => toggleGroupCollapse(key)}
